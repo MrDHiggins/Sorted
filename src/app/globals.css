@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+/*
+  Sorted brand system — "Veld & Brass".
+  Tailwind v4: @theme generates utilities (bg-paper, text-ink, border-line, ...).
+*/
+@theme {
+  --color-paper: #FBFAF5;
+  --color-tint: #EDF1E8;
+  --color-tint-deep: #E2EADD;
+  --color-ink: #17251D;
+  --color-ink-2: #55624F;
+  --color-green: #1C5C41;
+  --color-green-deep: #10382A;
+  --color-brass: #8F6E23;
+  --color-gold: #CBA24E;
+  --color-line: #E2E0D2;
+  --color-card: #FFFFFF;
+  --color-danger: #A34226;
+  --color-danger-tint: #F7E6DE;
+
+  --radius-brand: 16px;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-dm-sans), system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), "SF Mono", monospace;
+}
+
+:root {
+  --paper: #FBFAF5;
+  --tint: #EDF1E8;
+  --tint-deep: #E2EADD;
+  --ink: #17251D;
+  --ink-2: #55624F;
+  --green: #1C5C41;
+  --green-deep: #10382A;
+  --brass: #8F6E23;
+  --gold: #CBA24E;
+  --line: #E2E0D2;
+  --card: #FFFFFF;
+  --danger: #A34226;
+  --radius: 16px;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Money is mono. Every amount, date and stat. Non-negotiable. */
+.money {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+/* Key amounts get the 2px brass underline. */
+.money-key {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 1px;
+  white-space: nowrap;
+}
+
+h1, h2, h3 { letter-spacing: -0.015em; }
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Brand skeletons: sage, never grey shimmer */
+.skeleton {
+  background: var(--tint);
+  border-radius: 8px;
+  animation: pulse-sage 1.6s ease-in-out infinite;
+}
+@keyframes pulse-sage {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
